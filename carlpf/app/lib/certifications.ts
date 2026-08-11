@@ -33,6 +33,14 @@ export const certifications: Certification[] = [
     image: '/certs/Google_Cloud_Computing_Fundamentals.png',
   },
   {
+    slug: 'ccp',
+    name: 'Certified Cybersecurity Professional (CCP)',
+    issuer: 'Appkademiya',
+    year: '2026',
+    category: 'Cybersec',
+    image: '/certs/CCP.jpeg',
+  },
+  {
     slug: 'introduction-to-cybersecurity',
     name: 'Introduction to Cybersecurity',
     issuer: 'Cisco Networking Academy',
@@ -85,7 +93,7 @@ export const certifications: Certification[] = [
 export const featuredCertSlugs = [
   'oci-architect-associate',
   'google-it-support',
-  'google-cloud-computing-fundamentals',
+  'ccp',
 ];
 
 export const certCategories = ['Cloud', 'Cybersec', 'AI', 'Data', 'IT Support'];

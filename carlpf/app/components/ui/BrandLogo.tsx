@@ -68,6 +68,18 @@ export default function BrandLogo({
     );
   }
 
+  if (issuer === 'Appkademiya') {
+    return (
+      <NextImage
+        src="/certs/ccp.png"
+        alt="Appkademiya"
+        width={iconSize}
+        height={iconSize}
+        className="object-contain"
+      />
+    );
+  }
+
   if (issuer === 'Cisco Networking Academy') {
     return (
       <span className={`inline-flex items-center font-bold lowercase tracking-tight text-[#049FD9] ${size === 'sm' ? 'text-sm' : 'text-xl'}`}>

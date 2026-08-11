@@ -9,7 +9,7 @@ export default function Blog() {
     <section id="blog" className="bg-background px-6 py-8 sm:px-8 md:py-12">
       <div className="mx-auto max-w-2xl">
         <SectionHeading
-          index="01"
+          index="04"
           title="Blog"
           tag="Columns"
           description="Notes on systems, scale, and shipping."

@@ -21,7 +21,7 @@ export default function Certifications({ showAll = false }: { showAll?: boolean 
     <section id="certifications" className="bg-background px-6 py-8 sm:px-8 md:py-12">
       <div className="mx-auto max-w-2xl">
         <SectionHeading
-          index="04"
+          index="01"
           title="Certifications"
           tag="Credentials"
           description="Credentials that back the work."

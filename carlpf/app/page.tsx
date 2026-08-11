@@ -16,10 +16,10 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Blog />
+        <Certifications />
         <Skills />
         <Experience />
-        <Certifications />
+        <Blog />
         <Achievements />
         <Projects />
       </main>
