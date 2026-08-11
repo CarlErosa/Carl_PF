@@ -9,6 +9,14 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
+    slug: 'oci-architect-associate',
+    name: 'Oracle Cloud Infrastructure Certified Architect Associate',
+    issuer: 'Oracle',
+    year: '2026',
+    category: 'Cloud',
+    image: '/certs/eCertificate_page-0001.jpg',
+  },
+  {
     slug: 'google-it-support',
     name: 'Google IT Support Professional',
     issuer: 'Google',
@@ -75,8 +83,8 @@ export const certifications: Certification[] = [
 ];
 
 export const featuredCertSlugs = [
+  'oci-architect-associate',
   'google-it-support',
-  'introduction-to-cybersecurity',
   'google-cloud-computing-fundamentals',
 ];
 
