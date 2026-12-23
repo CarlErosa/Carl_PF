@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { ArrowLeft } from 'lucide-react';
 import NextImage from 'next/image';
 import Link from 'next/link';
@@ -9,6 +10,16 @@ import { hackathons } from '../../lib/hackathons';
 
 export function generateStaticParams() {
   return hackathons.map((h) => ({ slug: h.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const hackathon = hackathons.find((item) => item.slug === slug);
+  return hackathon ? { title: hackathon.name, description: `${hackathon.result}, ${hackathon.year}. ${hackathon.role}.` } : {};
 }
 
 export default async function HackathonPage({
@@ -25,7 +36,7 @@ export default async function HackathonPage({
       <Sidebar />
       <Header />
       <main>
-        <article className="border-t border-line bg-background px-6 py-16 sm:px-8 md:py-24">
+        <article className="border-t border-line bg-background px-6 pt-24 pb-16 sm:px-8 md:py-24">
           <div className="mx-auto max-w-2xl">
             <Link
               href="/hackathons"

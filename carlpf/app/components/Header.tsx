@@ -4,17 +4,8 @@ import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import GameLauncher from './GameLauncher';
+import { navItems } from '../lib/nav';
 import ThemeToggle from './ThemeToggle';
-
-const navItems = [
-  { href: '/', label: 'Home' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/stack', label: 'Stack' },
-  { href: '/experience', label: 'Experience' },
-  { href: '/hackathons', label: 'Hackathons' },
-  { href: '/projects', label: 'Projects' },
-];
 
 export default function Header() {
   const pathname = usePathname();
@@ -61,7 +52,6 @@ export default function Header() {
           </Link>
 
           <div className="flex items-center gap-3">
-            <GameLauncher />
             <ThemeToggle />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

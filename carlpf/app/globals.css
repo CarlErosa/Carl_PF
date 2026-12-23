@@ -45,7 +45,7 @@ html.lenis body {
   --background: #f6f1e7;
   --foreground: #0a0a0a;
   --muted-foreground: #52525b;
-  --faint-foreground: #a1a1aa;
+  --faint-foreground: #66655e;
   --accent: #606d3f;
   --surface: #ece6d8;
   --line: #d9d1bf;
@@ -55,7 +55,7 @@ html.lenis body {
   --background: #0a0a0a;
   --foreground: #fafafa;
   --muted-foreground: #a1a1aa;
-  --faint-foreground: #52525b;
+  --faint-foreground: #85858f;
   --accent: #a3b37a;
   --surface: #111113;
   --line: #262626;
@@ -111,5 +111,219 @@ h1, h2, h3, h4 {
 @media (hover: none) and (pointer: coarse) {
   body {
     cursor: auto;
+  }
+}
+
+/* Press-run intro: plays once per session, see the inline script in layout.tsx */
+.press-letter {
+  display: inline-block;
+  white-space: pre;
+}
+
+html:not([data-intro="seen"]) .press-rule {
+  animation: draw-rule 0.6s ease-out both;
+  transform-origin: left;
+}
+
+html:not([data-intro="seen"]) .press-letter {
+  animation: ink-in 0.4s ease-out both;
+}
+
+html:not([data-intro="seen"]) .press-type {
+  animation: type-in 0.6s steps(12) 0.5s both;
+}
+
+@keyframes draw-rule {
+  from { transform: scaleX(0); }
+}
+
+@keyframes ink-in {
+  from { opacity: 0; filter: blur(6px); }
+}
+
+@keyframes type-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* Page turn between routes. Home has its own intro. */
+main:not(:has(.masthead)) {
+  animation: page-turn 0.45s ease-out;
+  transform-origin: left center;
+}
+
+@keyframes page-turn {
+  from { opacity: 0.3; transform: perspective(1600px) rotateY(-8deg); }
+}
+
+/* Newsprint photos that gain color on hover, or on scroll for touch screens */
+.halftone img {
+  filter: grayscale(1) contrast(1.15);
+  transition: filter 0.4s ease, transform 0.3s ease;
+}
+
+.halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(rgb(0 0 0 / 0.4) 25%, transparent 27%) 0 0 / 4px 4px;
+  transition: opacity 0.4s ease;
+}
+
+.group:is(:hover, :focus-visible) .halftone img {
+  filter: none;
+}
+
+.group:is(:hover, :focus-visible) .halftone::after {
+  opacity: 0;
+}
+
+@media (hover: none) {
+  .halftone img {
+    filter: none;
+  }
+
+  .halftone::after {
+    opacity: 0;
+  }
+
+  @supports (animation-timeline: view()) {
+    .halftone img {
+      animation: develop linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 50%;
+    }
+  }
+}
+
+@keyframes develop {
+  from { filter: grayscale(1) contrast(1.15); }
+  to { filter: none; }
+}
+
+/* Hero portrait: leans toward the cursor, with a color lens under it */
+.portrait {
+  transform: perspective(700px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.2s ease-out;
+}
+
+.portrait-lens {
+  opacity: 0;
+  mask-image: radial-gradient(circle 48px at var(--lens-x, 50%) var(--lens-y, 50%), #000 92%, transparent);
+  transition: opacity 0.2s ease;
+}
+
+@media (hover: hover) {
+  .portrait:hover .portrait-lens {
+    opacity: 1;
+  }
+}
+
+/* Contribution dots print left to right as they scroll into view */
+@supports (animation-timeline: view()) {
+  .ink-dots {
+    animation: type-in linear both;
+    animation-timeline: view();
+    animation-range: entry 50% cover 45%;
+  }
+}
+
+.highlighter {
+  color: inherit;
+  background: linear-gradient(
+      color-mix(in srgb, var(--accent) 35%, transparent),
+      color-mix(in srgb, var(--accent) 35%, transparent)
+    )
+    no-repeat 0 85% / 100% 45%;
+  animation: highlight 0.8s ease-out 0.5s backwards;
+}
+
+@keyframes highlight {
+  from { background-size: 0% 45%; }
+}
+
+.drop-cap::first-letter {
+  float: left;
+  margin: 0.08em 0.1em 0 0;
+  font-family: var(--font-playfair), serif;
+  font-size: 3.4em;
+  line-height: 0.8;
+  color: var(--accent);
+}
+
+.reading-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .reading-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    animation: grow-progress linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @media (min-width: 48rem) {
+    .reading-progress {
+      left: 18rem;
+    }
+  }
+}
+
+@keyframes grow-progress {
+  from { transform: scaleX(0); }
+}
+
+.ticker-track {
+  animation: ticker 30s linear infinite;
+}
+
+.ticker:hover .ticker-track,
+.ticker-track[data-paused] {
+  animation-play-state: paused;
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+/* Theme toggle: the next edition wipes across the page */
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: edition-wipe 0.5s ease-in-out;
+}
+
+@keyframes edition-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .portrait {
+    transform: none;
+  }
+
+  .ticker {
+    overflow-x: auto;
+  }
+
+  .ticker-toggle,
+  .reading-progress {
+    display: none;
   }
 }

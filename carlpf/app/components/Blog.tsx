@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { posts } from '../lib/posts';
+import { publishedPosts } from '../lib/posts';
 import SectionHeading from './SectionHeading';
 
 export default function Blog() {
@@ -9,14 +9,18 @@ export default function Blog() {
     <section id="blog" className="bg-background px-6 py-8 sm:px-8 md:py-12">
       <div className="mx-auto max-w-2xl">
         <SectionHeading
-          index="04"
+          index="06"
           title="Blog"
           tag="Columns"
           description="Notes on systems, scale, and shipping."
         />
 
-        <div className="divide-y divide-line border-y border-line">
-          {posts.map((post, index) => (
+        {publishedPosts.length === 0 && (
+          <p className="text-sm text-muted-foreground">No columns filed yet. Check back soon.</p>
+        )}
+
+        <div className="divide-y divide-line border-line [&:not(:empty)]:border-y">
+          {publishedPosts.map((post, index) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
@@ -31,16 +35,9 @@ export default function Blog() {
                   <h3 className="text-lg font-normal tracking-tight text-foreground transition-colors duration-200 group-hover:text-accent">
                     {post.title}
                   </h3>
-                  {post.published ? (
-                    <span className="font-mono text-xs text-faint-foreground">
-                      {post.date}
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-background px-3 py-1 font-mono text-xs text-muted-foreground">
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                      Draft
-                    </span>
-                  )}
+                  <span className="font-mono text-xs text-faint-foreground">
+                    {post.date}
+                  </span>
                 </div>
 
                 <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
@@ -48,15 +45,9 @@ export default function Blog() {
                 </p>
 
                 <div className="mt-3">
-                  {post.published ? (
-                    <span className="font-mono text-xs text-faint-foreground">
-                      read post
-                    </span>
-                  ) : (
-                    <span className="font-mono text-xs text-faint-foreground">
-                      coming soon
-                    </span>
-                  )}
+                  <span className="font-mono text-xs text-faint-foreground">
+                    read post
+                  </span>
                 </div>
               </div>
             </Link>

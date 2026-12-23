@@ -91,7 +91,7 @@ export default function Footer() {
             className="inline-flex items-center gap-2 rounded-lg border border-line bg-background px-5 py-2.5 text-xs font-normal text-foreground transition-colors duration-200 hover:border-foreground"
           >
             {copied ? <Check size={12} aria-hidden="true" /> : null}
-            {copied ? 'Copied' : 'Copy'}
+            <span aria-live="polite">{copied ? 'Filed' : 'Copy'}</span>
           </button>
         </div>
 
@@ -115,7 +115,7 @@ export default function Footer() {
           </div>
 
           <p className="font-mono text-xs text-faint-foreground">
-            &copy; {new Date().getFullYear()} Carl Erosa &middot; Built with Next.js
+            &copy; {new Date().getFullYear()} Carl Erosa · Built with Next.js
           </p>
         </div>
 

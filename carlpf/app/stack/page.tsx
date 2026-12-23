@@ -4,6 +4,8 @@ import Header from '../components/Header';
 import Sidebar from '../components/Sidebar';
 import Skills from '../components/Skills';
 
+export const metadata = { title: 'Stack' };
+
 export default function StackPage() {
   return (
     <>

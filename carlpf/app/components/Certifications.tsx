@@ -21,7 +21,7 @@ export default function Certifications({ showAll = false }: { showAll?: boolean 
     <section id="certifications" className="bg-background px-6 py-8 sm:px-8 md:py-12">
       <div className="mx-auto max-w-2xl">
         <SectionHeading
-          index="01"
+          index="05"
           title="Certifications"
           tag="Credentials"
           description="Credentials that back the work."
@@ -45,32 +45,34 @@ export default function Certifications({ showAll = false }: { showAll?: boolean 
           </div>
         )}
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="divide-y divide-line border-y border-line">
           {visible.map((cert) => {
-            const card = (
-              <div className="flex w-full flex-1 flex-col items-center justify-center rounded-xl border border-line/70 p-6 text-center dark:border-white/10">
-                <div className="flex h-14 w-14 items-center justify-center rounded-lg border border-line bg-background/60 backdrop-blur-sm dark:border-white/10 dark:bg-white/10">
+            const row = (
+              <>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-md dark:bg-white/90">
                   <BrandLogo issuer={cert.issuer} size="sm" />
-                </div>
-                <h3 className="mt-4 text-base font-bold leading-snug text-foreground">
-                  {cert.name}
-                </h3>
-                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
-                  {cert.issuer}
-                </p>
-              </div>
+                </span>
+                <span className="min-w-0 flex-1">
+                  <h3 className="text-base font-normal leading-snug text-foreground transition-colors duration-200 group-hover:text-accent">
+                    {cert.name}
+                  </h3>
+                  <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                    {cert.issuer}
+                  </span>
+                </span>
+                <span className="font-mono text-xs text-faint-foreground">{cert.year}</span>
+              </>
             );
-
-            const wrapper =
-              'group flex flex-col items-center rounded-2xl border border-line bg-surface/60 p-1 text-center backdrop-blur-md transition-colors duration-200 hover:border-accent/40 dark:border-white/10 dark:bg-white/5';
+            const rowClass =
+              'group flex items-center gap-4 py-5 transition-colors duration-200 hover:bg-surface';
 
             return showAll ? (
-              <a key={cert.slug} href={cert.image} target="_blank" rel="noopener noreferrer" className={wrapper}>
-                {card}
+              <a key={cert.slug} href={cert.image} target="_blank" rel="noopener noreferrer" className={rowClass}>
+                {row}
               </a>
             ) : (
-              <Link key={cert.slug} href="/certifications" className={wrapper}>
-                {card}
+              <Link key={cert.slug} href="/certifications" className={rowClass}>
+                {row}
               </Link>
             );
           })}

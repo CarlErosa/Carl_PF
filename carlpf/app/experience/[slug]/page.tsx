@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -8,6 +9,16 @@ import { experiences } from '../../lib/experience';
 
 export function generateStaticParams() {
   return experiences.map((role) => ({ slug: role.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const role = experiences.find((item) => item.slug === slug);
+  return role ? { title: `${role.title}, ${role.org}`, description: role.points?.[0] } : {};
 }
 
 export default async function ExperiencePage({
@@ -24,7 +35,7 @@ export default async function ExperiencePage({
       <Sidebar />
       <Header />
       <main>
-        <article className="border-t border-line bg-background px-6 py-16 sm:px-8 md:py-24">
+        <article className="border-t border-line bg-background px-6 pt-24 pb-16 sm:px-8 md:py-24">
           <div className="mx-auto max-w-2xl">
             <Link
               href="/experience"
@@ -37,7 +48,7 @@ export default async function ExperiencePage({
               back to experience
             </Link>
 
-            <span className="mt-10 block font-mono text-xs text-accent">// 03</span>
+            <span className="mt-10 block font-mono text-xs text-accent">Careers · 02</span>
             <h1 className="mt-2 text-2xl font-light tracking-tight text-foreground sm:text-3xl">
               {role.title}
             </h1>

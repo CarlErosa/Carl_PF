@@ -1,4 +1,6 @@
+import type { Metadata } from 'next';
 import { ArrowLeft, ExternalLink, Github } from 'lucide-react';
+import NextImage from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Footer from '../../components/Footer';
@@ -8,6 +10,16 @@ import { projectStacks, projects } from '../../lib/projects';
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find((item) => item.slug === slug);
+  return project ? { title: project.title, description: project.description } : {};
 }
 
 export default async function ProjectPage({
@@ -24,7 +36,8 @@ export default async function ProjectPage({
       <Sidebar />
       <Header />
       <main>
-        <article className="border-t border-line bg-background px-6 py-16 sm:px-8 md:py-24">
+        <div className="reading-progress" aria-hidden="true" />
+        <article className="border-t border-line bg-background px-6 pt-24 pb-16 sm:px-8 md:py-24">
           <div className="mx-auto max-w-2xl">
             <Link
               href="/projects"
@@ -37,17 +50,41 @@ export default async function ProjectPage({
               back to projects
             </Link>
 
-            <span className="mt-10 block font-mono text-xs text-accent">// 05</span>
+            <span className="mt-10 block font-mono text-xs text-accent">Features · 01</span>
             <h1 className="mt-2 text-2xl font-light tracking-tight text-foreground sm:text-3xl">
               {project.title}
             </h1>
             <p className="mt-3 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              {project.role}
+              By Carl Erosa · {project.role}
             </p>
+
+            {project.image && (
+              <figure className="mt-8">
+                <div className="relative aspect-[16/10] border border-line">
+                  <NextImage
+                    src={project.image}
+                    alt={`${project.title} live site`}
+                    fill
+                    priority
+                    className="object-cover object-top"
+                    sizes="(max-width: 768px) 100vw, 42rem"
+                  />
+                </div>
+                <figcaption className="mt-2 font-mono text-[11px] text-faint-foreground">
+                  {project.title}, as captured from the live site.
+                </figcaption>
+              </figure>
+            )}
+
+            {project.result && (
+              <p className="mt-10 text-2xl leading-snug text-foreground [font-family:var(--font-playfair)]">
+                <mark className="highlighter">{project.result}</mark>
+              </p>
+            )}
 
             <div className="mt-8 h-px w-8 bg-accent" />
 
-            <p className="mt-8 max-w-prose text-sm leading-relaxed text-muted-foreground">
+            <p className="drop-cap mt-8 max-w-prose text-sm leading-relaxed text-muted-foreground">
               {project.description}
             </p>
 

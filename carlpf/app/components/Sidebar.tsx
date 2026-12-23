@@ -1,32 +1,11 @@
 'use client';
 
-import {
-  Award,
-  Briefcase,
-  FileText,
-  FolderGit2,
-  Github,
-  Home,
-  Linkedin,
-  Layers,
-  Mail,
-  Trophy,
-} from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import GameLauncher from './GameLauncher';
+import { navItems } from '../lib/nav';
 import ThemeToggle from './ThemeToggle';
 import TikTokIcon from './ui/TikTokIcon';
-
-const navItems = [
-  { href: '/', label: 'Home', icon: Home },
-  { href: '/blog', label: 'Blog', icon: FileText },
-  { href: '/stack', label: 'Stack', icon: Layers },
-  { href: '/experience', label: 'Experience', icon: Briefcase },
-  { href: '/certifications', label: 'Certifications', icon: Award },
-  { href: '/hackathons', label: 'Hackathons', icon: Trophy },
-  { href: '/projects', label: 'Projects', icon: FolderGit2 },
-];
 
 const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/CarlErosa', icon: Github },
@@ -55,7 +34,7 @@ export default function Sidebar() {
       </p>
 
       <nav className="mt-10 flex flex-col gap-1" aria-label="Sidebar navigation">
-        {navItems.map((item) => {
+        {navItems.filter((item) => !item.iconOnly).map((item) => {
           const active = pathname === item.href;
           return (
             <Link
@@ -78,7 +57,20 @@ export default function Sidebar() {
       <div className="mt-auto">
         <div className="flex items-center gap-2.5">
           <ThemeToggle />
-          <GameLauncher />
+          {navItems.filter((item) => item.iconOnly).map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              title={item.label}
+              aria-label={item.label}
+              aria-current={pathname === item.href ? 'page' : undefined}
+              className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors duration-200 hover:bg-surface hover:text-foreground ${
+                pathname === item.href ? 'bg-surface text-foreground' : 'text-muted-foreground'
+              }`}
+            >
+              <item.icon size={16} aria-hidden="true" />
+            </Link>
+          ))}
         </div>
         <div className="mt-3 flex items-center gap-2.5">
           {socialLinks.map((link) => (

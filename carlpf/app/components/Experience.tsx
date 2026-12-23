@@ -4,7 +4,14 @@ import Link from 'next/link';
 import { experiences } from '../lib/experience';
 import SectionHeading from './SectionHeading';
 
-const featured = ['director-of-engineering', 'vice-president-for-technology', 'web-infrastructure-specialist'];
+const featured = [
+  'junior-cloud-infrastructure-governance-engineer',
+  'stellarph-tech-intern',
+  'it-infrastructure-intern',
+  'chapter-president',
+  'director-of-engineering',
+  'web-infrastructure-specialist',
+];
 
 export default function Experience({ showAll = false }: { showAll?: boolean }) {
   const visible = showAll ? experiences : experiences.filter((e) => featured.includes(e.slug));
@@ -12,7 +19,7 @@ export default function Experience({ showAll = false }: { showAll?: boolean }) {
     <section id="experience" className="bg-background px-6 py-8 sm:px-8 md:py-12">
       <div className="mx-auto max-w-2xl">
         <SectionHeading
-          index="03"
+          index="02"
           title="Experience"
           tag="Careers"
           description="Organizations I've led and built with — engineering at national scale."

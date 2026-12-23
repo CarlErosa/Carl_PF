@@ -6,6 +6,8 @@ export interface Project {
   liveUrl: string;
   githubUrl: string;
   key: string;
+  image?: string;
+  result?: string;
 }
 
 export const projectStacks: Record<string, string[]> = {
@@ -29,16 +31,20 @@ export const projects: Project[] = [
     liveUrl: 'https://verdepm.vercel.app/',
     githubUrl: 'https://github.com/marvinjameserosa/verdepm',
     key: 'Verde',
+    image: '/projects/verde.webp',
+    result: '1st Runner-Up, PUP Uthak Hackathon',
   },
   {
     slug: 'adph-registration-platform',
     title: 'ADPH Registration Platform',
     description:
-      'National registration platform for Arduino Day Philippines handling 50,000+ requests and 1,000+ concurrent users. Full CI/CD lifecycle, query optimization, production rollout.',
+      'National registration platform for Arduino Day Philippines handling 25,000+ requests and 1,000+ concurrent users. Full CI/CD lifecycle, query optimization, production rollout.',
     role: 'Infrastructure & Backend Engineer',
     liveUrl: 'https://join.arduinodayphilippines.cc/',
     githubUrl: '#',
     key: 'ADPH',
+    image: '/projects/adph-registration-platform.webp',
+    result: '25,000+ requests, 1,000+ concurrent users',
   },
   {
     slug: 'batchmail',
@@ -49,6 +55,8 @@ export const projects: Project[] = [
     liveUrl: 'https://batchmailbeta.vercel.app/',
     githubUrl: 'https://github.com/marvinjameserosa/batchmail',
     key: 'BatchMail',
+    image: '/projects/batchmail.webp',
+    result: 'Bulk email for 1,000+ users',
   },
   {
     slug: 'blockbayan',
@@ -59,6 +67,7 @@ export const projects: Project[] = [
     liveUrl: 'https://blockbayan.vercel.app/',
     githubUrl: '#',
     key: 'BlockBayan',
+    result: 'Top 8, PUP ICTO Hackathon',
   },
   {
     slug: 'icpep-ncr-website',
@@ -69,6 +78,7 @@ export const projects: Project[] = [
     liveUrl: 'https://icpepsencr.vercel.app/',
     githubUrl: 'https://github.com/icpepsepupm/ICPEP-NCR_CRM-Website',
     key: 'ICPEP',
+    image: '/projects/icpep-ncr-website.webp',
   },
   {
     slug: 'logistiq',
@@ -89,6 +99,7 @@ export const projects: Project[] = [
     liveUrl: 'https://weatheringwithus.vercel.app/',
     githubUrl: 'https://github.com/CarlErosa/Weathering-With-Us',
     key: 'Weathering',
+    image: '/projects/weathering-with-us.webp',
   },
   {
     slug: 'algohub',
@@ -99,5 +110,6 @@ export const projects: Project[] = [
     liveUrl: 'https://algohub-dsa.vercel.app/learn',
     githubUrl: 'https://github.com/red-sakai/Algohub',
     key: 'Algohub',
+    image: '/projects/algohub.webp',
   },
 ];

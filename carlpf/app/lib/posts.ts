@@ -30,3 +30,5 @@ export const posts: Post[] = [
     published: false,
   },
 ];
+
+export const publishedPosts = posts.filter((post) => post.published);

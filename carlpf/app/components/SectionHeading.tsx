@@ -29,7 +29,13 @@ export default function SectionHeading({ index, title, description, tag }: Secti
           {description}
         </p>
       )}
-      <div className="mt-5 border-b border-line" />
+      <motion.div
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        transition={{ duration: 0.8, ease: 'easeOut' }}
+        viewport={{ once: true }}
+        className="mt-5 origin-left border-b border-line"
+      />
     </motion.header>
   );
 }
